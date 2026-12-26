@@ -28,7 +28,7 @@
     "test": "node tests/smoke.mjs"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "~3.20.1"
