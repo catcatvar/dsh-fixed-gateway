@@ -1,0 +1,8 @@
+- insert:
+    - id: fixed-gateway
+      name: dsh-fixed-gateway
+      config:
+        host: 127.0.0.1
+        port: 13131
+        tokenRef: DSH_GATEWAY_TOKEN
+        verbose: false

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "透明代理",
+    "description": "透明代理 (Transparent proxy) keeps one stable local address and access token for the DSH Web GUI. The Host plugin listens on a configured address and port, swaps its token for the current DSH process token, and forwards HTTP and WebSocket traffic without a separate proxy process. Open Settings → 透明代理 (or the plugin details and Configure) to change the listen address, port, and access token. It listens on loopback by default, and a busy port is only logged without stopping DSH."
+  }
+}
