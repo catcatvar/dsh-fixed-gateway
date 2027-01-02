@@ -17,7 +17,7 @@
 - **DSH GO 通过 SSH 远程连接电脑端**：在电脑端启用本插件并设置访问 token；打开 **DSH GO → 编辑主机 → 只连接**，把 **远端 DSH 端口** 填为 `13131`，把 **DSH 登录令牌** 填为透明代理的访问 token。这个模式只把连接转发到远端 `127.0.0.1` 的指定端口，不会启停或重启 DSH。这样 DSH GO 手机端就能访问电脑端的 DSH；电脑端 DSH 重启或内部端口变化时，固定入口保持不变。
 - **局域网直连**：手机和电脑连接到同一个局域网时，在透明代理设置中把监听地址设为 `0.0.0.0`（或电脑的局域网 IP），然后在 DSH GO 或浏览器中访问 `http://<电脑的局域网IP>:13131/?token=<访问 token>`。局域网直连不需要经过外部中转，可以降低访问延迟、加快页面和静态资源加载；实际速度取决于 Wi-Fi、路由器和电脑本身。
 
-<img src="docs/images/dsh-go-edit-host.jpg" alt="DSH GO 编辑主机：选择只连接，远端 DSH 端口填 13131" width="360">
+<img src="https://raw.githubusercontent.com/catcatvar/dsh-fixed-gateway/main/docs/images/dsh-go-edit-host.jpg" alt="DSH GO 编辑主机：选择只连接，远端 DSH 端口填 13131" width="360">
 
 *DSH GO 配置示意：只连接、远端 DSH 端口 `13131`、DSH 登录令牌填透明代理的访问 token。*
 
@@ -25,9 +25,25 @@
 
 ## 安装
 
-这是一个 DSH 插件（bundle），不是独立运行的 HTTP 服务。仓库不包含 `node_modules`。
+这是一个 DSH 插件（bundle），不是独立运行的 HTTP 服务。
 
 DSH 版本：适配所有 DSH 版本（见上方「兼容性声明」）。
+
+### 从 npm 安装（推荐）
+
+已发布的 npm 包：[`dsh-fixed-gateway`](https://www.npmjs.com/package/dsh-fixed-gateway)。
+
+在 DSH 中把这个包作为 bundle 安装；使用 `plugin_manager` 工具时：
+
+```text
+install_bundle target=dsh-fixed-gateway
+```
+
+安装后插件默认启用。然后打开 DSH 的 **设置 → 透明代理**，设置访问 token，并按需调整监听地址和端口。
+
+### 从源码安装
+
+仓库不包含 `node_modules`。
 
 1. 克隆仓库并安装依赖：
 
